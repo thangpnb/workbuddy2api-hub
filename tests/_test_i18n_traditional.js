@@ -2,7 +2,7 @@
  *
  * 上游原本只有「简体中文 ⇄ English」兩態。這個套件釘住第三態：
  *   1. `WB_I18N.translateHant()` 把簡體字串轉成正體台灣用語；
- *   2. 語言切換是 简 → 繁 → English → 简，按鈕文字與 <html lang> 跟著走；
+ *   2. 語言切換是 简 → 繁 → English → Tiếng Việt → 简，按鈕文字與 <html lang> 跟著走；
  *   3. 偏好寫進 localStorage，重新載入時直接以正體中文啟動；
  *   4. 切回簡中時要還原原文，不能把 DOM 留在上一種語言。
  *
@@ -121,15 +121,20 @@ check(zh.label.textContent === 'EN', '正體中文時按鈕應提示 EN');
 check(zh.btn.title.includes('正體中文'), '正體中文時 title 應提到正體中文');
 check(zh.storage.getItem('wb-lang') === 'zh-Hant', '偏好應寫入 localStorage');
 
-// 4. 正體 → English → 簡中，一輪循環。
+// 4. 正體 → English → Vietnamese → 簡中，一輪循環。
 zh.win.toggleLang();
 check(zh.win.WB_I18N.current() === 'en', '正體後 toggle 應到 en');
 check(zh.htmlEl.getAttribute('lang') === 'en', 'en 時 html lang 應為 en');
 check(zh.storage.getItem('wb-lang') === 'en', 'en 偏好應寫入 localStorage');
-check(zh.label.textContent === '简', 'en 時按鈕應提示「简」');
+check(zh.label.textContent === 'VI', 'en 時按鈕應提示 VI');
 
 zh.win.toggleLang();
-check(zh.win.WB_I18N.current() === 'zh', 'en 後 toggle 應回到 zh');
+check(zh.win.WB_I18N.current() === 'vi', 'en 後 toggle 應到 vi');
+check(zh.htmlEl.getAttribute('lang') === 'vi', 'vi 時 html lang 應為 vi');
+check(zh.text.data === 'Cài đặt cổng kết nối', '越南語 DOM 應轉換');
+check(zh.storage.getItem('wb-lang') === 'vi', 'vi 偏好應寫入 localStorage');
+zh.win.toggleLang();
+check(zh.win.WB_I18N.current() === 'zh', 'vi 後 toggle 應回到 zh');
 check(zh.htmlEl.getAttribute('lang') === 'zh-CN', '回到簡中時 html lang 應為 zh-CN');
 check(zh.storage.getItem('wb-lang') === 'zh', '回到簡中時偏好應為 zh');
 check(zh.text.data === '网关设置', '回到簡中時 DOM 應還原原文');

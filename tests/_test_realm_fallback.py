@@ -210,7 +210,7 @@ class PanelTests(unittest.TestCase):
         self.assertIn("saveRealmFallback", self.html)
         self.assertIn("realm_fallback_enabled", self.html)
 
-    def test_copy_is_in_both_dictionaries(self):
+    def test_copy_is_in_all_dictionaries(self):
         phrases = [
             "跨出口回退（国际版 → 国内版）",
             "启用跨出口回退",
@@ -218,9 +218,9 @@ class PanelTests(unittest.TestCase):
             "已关闭跨出口回退",
         ]
         for phrase in phrases:
-            # 正文 + DICT + HANT_PHRASES
-            self.assertEqual(self.html.count(phrase), 3,
-                             "「%s」应当在正文、英文词典、繁体词典里各出现一次"
+            # 正文 + DICT + HANT_PHRASES + VI_DICT
+            self.assertEqual(self.html.count(phrase), 4,
+                             "「%s」应当在正文、英文词典、繁体词典、越南语词典里各出现一次"
                              % phrase)
 
 

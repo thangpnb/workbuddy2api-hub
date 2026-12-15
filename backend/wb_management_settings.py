@@ -436,8 +436,8 @@ def _limits_and_schedule(app, handler, payload, reply):
         # browser with localStorage; this value is the fallback when no
         # browser-local preference exists.
         raw = payload.get("ui_language")
-        if not isinstance(raw, str) or raw not in ("zh", "zh-Hant", "en"):
-            return handler._error(400, "ui_language must be zh, zh-Hant or en",
+        if not isinstance(raw, str) or raw not in wb_settings.UI_LANGUAGE_VALUES:
+            return handler._error(400, "ui_language must be zh, zh-Hant, en or vi",
                                "invalid_request_error")
         reply["ui_language"] = wb_settings.set_ui_language(app.ACCOUNTS_DIR, raw)
     if "pricing_variant_inherit" in payload:

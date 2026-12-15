@@ -92,7 +92,14 @@ a{display:inline-block;padding:10px 0 4px;font-weight:600;color:var(--brand);tex
   lang = lang || navigator.language || 'en';
   const english = !/^zh/i.test(lang);
   const traditional = /^zh[-_](Hant|TW|HK|MO)/i.test(lang);
-  const copy = english ? {
+  const vietnamese = /^vi(?:[-_]|$)/i.test(lang);
+  const copy = vietnamese ? {
+    processed:'Đã xử lý', title:'Đang nâng cấp gateway', check:'Kiểm tra cấu hình', backup:'Tạo bản sao lưu',
+    convert:'Chuyển đổi mức sử dụng', verify:'Kiểm tra dữ liệu', start:'Khởi động gateway',
+    health:'Kiểm tra trạng thái gateway', done:'Đã nâng cấp', failed:'Nâng cấp thất bại',
+    reconnect:'Đang kết nối lại với gateway', refresh:'Tải lại trang',
+    hint:'Giữ tiến trình gateway hoạt động. Khi dịch vụ sẵn sàng, trang sẽ tự chuyển hướng. Hãy đăng nhập lại để xem báo cáo.'
+  } : english ? {
     processed:'Processed', title:'Upgrading the gateway', check:'Checking configuration', backup:'Creating a backup',
     convert:'Converting usage data', verify:'Verifying data', start:'Starting the gateway',
     health:'Checking gateway health', done:'Upgrade complete', failed:'Upgrade failed',
@@ -109,7 +116,7 @@ a{display:inline-block;padding:10px 0 4px;font-weight:600;color:var(--brand);tex
     reconnect:'正在重新连接', refresh:'刷新页面',
     hint:'请勿关闭网关进程。服务恢复后，本页将自动跳转，请重新登录查看报告。'
   };
-  document.documentElement.lang = english ? 'en' : traditional ? 'zh-Hant' : 'zh-CN';
+  document.documentElement.lang = vietnamese ? 'vi' : english ? 'en' : traditional ? 'zh-Hant' : 'zh-CN';
   document.title = 'WorkBuddy · ' + copy.title;
   for (const id of ['title','hint','refresh']) el(id).textContent = copy[id];
   function stage(text) {

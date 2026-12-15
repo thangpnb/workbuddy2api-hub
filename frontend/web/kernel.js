@@ -32,7 +32,7 @@
   }
   function tr(msg){
     const i = window.WB_I18N;
-    return !i ? msg : i.current()==='en' ? i.translate(msg) : i.current()==='zh-Hant' ? i.translateHant(msg) : msg;
+    return !i ? msg : i.current()==='vi' ? i.translateVi(msg) : i.current()==='en' ? i.translate(msg) : i.current()==='zh-Hant' ? i.translateHant(msg) : msg;
   }
   function node(tag, value){
     const n = document.createElement(tag);
@@ -465,46 +465,46 @@
   const review = el('Review');
   if(!dialog?.showModal || !review || typeof MutationObserver !== 'function') return;
   const words = {
-    review:['重新打开 Go 升级向导','重新開啟 Go 升級精靈','Review Go upgrade'],
-    offer:['切换到 Go 内核','切換到 Go 核心','Switch to the Go engine'],
-    running:['正在升级，请保持页面打开','正在升級，請保持頁面開啟','Upgrading • keep this page open'],
-    done:['升级成功','升級成功','Upgrade complete'],
-    failed:['升级未完成','升級未完成','Upgrade failed'],
-    sqlite:['沿用当前 SQLite 账本，无需转换。','沿用目前的 SQLite 帳本，無需轉換。','Keep the current SQLite ledger without conversion.'],
-    jsonl:['先备份历史记录，再将 JSONL 转为 SQLite。','先備份歷史紀錄，再將 JSONL 轉為 SQLite。','Back up the history, then convert JSONL to SQLite.'],
-    notice:['开始后将等待现有请求结束，服务会短暂中断。恢复后请重新登录。','開始後會等待現有請求結束，服務會短暫中斷。恢復後請重新登入。','Active requests will finish before a brief interruption. Sign in again when service resumes.'],
-    report:['升级报告','升級報告','Upgrade report'],
-    accounts:['账号数','帳號數','Accounts'],requests:['历史请求','歷史請求','Historical requests'],credit:['积分','點數','Credits'],
-    backup:['备份文件','備份檔案','Backup file'],
-    later:['稍后再说','稍後再說','Later'],keep:['保留 Python，不再提醒','保留 Python，不再提醒','Keep Python and stop reminders'],
-    toGo:['启用 Go','啟用 Go','Enable Go'],
-    start:['转换并启用 Go','轉換並啟用 Go','Convert and enable Go'],dismiss:['已查看报告','已檢視報告','Dismiss report'],
-    error:['操作未确认，请刷新查看状态。','操作未確認，請重新整理查看狀態。','Action unconfirmed. Refresh to check the status.'],
-    reconnect:['正在重新连接…','正在重新連線…','Reconnecting…'],
-    check:['检查兼容性','檢查相容性','Checking compatibility'],
-    p_backup:['正在备份','正在備份','Backing up'],convert:['转换账本','轉換帳本','Converting ledger'],
-    verify:['核对记录','核對紀錄','Verifying records'],p_start:['启动服务','啟動服務','Starting service'],
-    health:['等待服务恢复','等待服務恢復','Waiting for service'],
-    ready:['兼容性检查通过','相容性檢查通過','Compatibility check passed'],
-    auth:['请检查认证设置','請檢查驗證設定','Check authentication settings'],
-    policy:['策略不兼容','策略不相容','Incompatible policy'],
-    r_accounts:['请检查账号配置','請檢查帳號設定','Check account configuration'],
-    media:['媒体设置不兼容','媒體設定不相容','Incompatible media settings'],
-    providers:['供应商配置不兼容','供應商設定不相容','Incompatible provider settings'],
-    settings:['请检查网关设置','請檢查閘道設定','Check gateway settings'],
-    missing_go:['未找到 Go 内核','找不到 Go 核心','Go engine missing'],
-    restore:['请检查恢复状态','請檢查還原狀態','Check restore status'],
-    r_backup:['备份失败','備份失敗','Backup failed'],conversion:['转换失败','轉換失敗','Conversion failed'],
-    ledger:['账本检查失败','帳本檢查失敗','Ledger check failed'],
-    busy:['服务繁忙，请稍后重试','服務忙碌，請稍後再試','Service busy. Try again later.'],
-    interrupted:['升级中断','升級中斷','Upgrade interrupted']
+    review:['重新打开 Go 升级向导','重新開啟 Go 升級精靈','Review Go upgrade','Xem lại hướng dẫn nâng cấp Go'],
+    offer:['切换到 Go 内核','切換到 Go 核心','Switch to the Go engine','Chuyển sang nhân Go'],
+    running:['正在升级，请保持页面打开','正在升級，請保持頁面開啟','Upgrading • keep this page open','Đang nâng cấp, hãy giữ trang này mở'],
+    done:['升级成功','升級成功','Upgrade complete','Nâng cấp thành công'],
+    failed:['升级未完成','升級未完成','Upgrade failed','Chưa hoàn tất nâng cấp'],
+    sqlite:['沿用当前 SQLite 账本，无需转换。','沿用目前的 SQLite 帳本，無需轉換。','Keep the current SQLite ledger without conversion.','Giữ nguyên sổ SQLite hiện tại, không cần chuyển đổi.'],
+    jsonl:['先备份历史记录，再将 JSONL 转为 SQLite。','先備份歷史紀錄，再將 JSONL 轉為 SQLite。','Back up the history, then convert JSONL to SQLite.','Sao lưu lịch sử rồi chuyển JSONL sang SQLite.'],
+    notice:['开始后将等待现有请求结束，服务会短暂中断。恢复后请重新登录。','開始後會等待現有請求結束，服務會短暫中斷。恢復後請重新登入。','Active requests will finish before a brief interruption. Sign in again when service resumes.','Hệ thống sẽ chờ yêu cầu đang chạy hoàn tất rồi tạm dừng trong giây lát. Hãy đăng nhập lại khi dịch vụ hoạt động trở lại.'],
+    report:['升级报告','升級報告','Upgrade report','Báo cáo nâng cấp'],
+    accounts:['账号数','帳號數','Accounts','Số tài khoản'],requests:['历史请求','歷史請求','Historical requests','Lịch sử yêu cầu'],credit:['积分','點數','Credits','Điểm'],
+    backup:['备份文件','備份檔案','Backup file','Tệp sao lưu'],
+    later:['稍后再说','稍後再說','Later','Để sau'],keep:['保留 Python，不再提醒','保留 Python，不再提醒','Keep Python and stop reminders','Giữ Python và ngừng nhắc'],
+    toGo:['启用 Go','啟用 Go','Enable Go','Bật Go'],
+    start:['转换并启用 Go','轉換並啟用 Go','Convert and enable Go','Chuyển đổi và bật Go'],dismiss:['已查看报告','已檢視報告','Dismiss report','Đã xem báo cáo'],
+    error:['操作未确认，请刷新查看状态。','操作未確認，請重新整理查看狀態。','Action unconfirmed. Refresh to check the status.','Chưa xác nhận được thao tác. Hãy tải lại để kiểm tra trạng thái.'],
+    reconnect:['正在重新连接…','正在重新連線…','Reconnecting…','Đang kết nối lại…'],
+    check:['检查兼容性','檢查相容性','Checking compatibility','Kiểm tra tính tương thích'],
+    p_backup:['正在备份','正在備份','Backing up','Đang sao lưu'],convert:['转换账本','轉換帳本','Converting ledger','Chuyển đổi sổ sử dụng'],
+    verify:['核对记录','核對紀錄','Verifying records','Đối chiếu bản ghi'],p_start:['启动服务','啟動服務','Starting service','Khởi động dịch vụ'],
+    health:['等待服务恢复','等待服務恢復','Waiting for service','Chờ dịch vụ hoạt động trở lại'],
+    ready:['兼容性检查通过','相容性檢查通過','Compatibility check passed','Đã kiểm tra tương thích thành công'],
+    auth:['请检查认证设置','請檢查驗證設定','Check authentication settings','Kiểm tra cài đặt xác thực'],
+    policy:['策略不兼容','策略不相容','Incompatible policy','Chính sách không tương thích'],
+    r_accounts:['请检查账号配置','請檢查帳號設定','Check account configuration','Kiểm tra cấu hình tài khoản'],
+    media:['媒体设置不兼容','媒體設定不相容','Incompatible media settings','Cài đặt đa phương tiện không tương thích'],
+    providers:['供应商配置不兼容','供應商設定不相容','Incompatible provider settings','Cấu hình nhà cung cấp không tương thích'],
+    settings:['请检查网关设置','請檢查閘道設定','Check gateway settings','Kiểm tra cài đặt gateway'],
+    missing_go:['未找到 Go 内核','找不到 Go 核心','Go engine missing','Không tìm thấy nhân Go'],
+    restore:['请检查恢复状态','請檢查還原狀態','Check restore status','Kiểm tra trạng thái khôi phục'],
+    r_backup:['备份失败','備份失敗','Backup failed','Sao lưu thất bại'],conversion:['转换失败','轉換失敗','Conversion failed','Chuyển đổi thất bại'],
+    ledger:['账本检查失败','帳本檢查失敗','Ledger check failed','Kiểm tra sổ sử dụng thất bại'],
+    busy:['服务繁忙，请稍后重试','服務忙碌，請稍後再試','Service busy. Try again later.','Dịch vụ đang bận, hãy thử lại sau.'],
+    interrupted:['升级中断','升級中斷','Upgrade interrupted','Nâng cấp bị gián đoạn']
   };
   const endpoint = '/settings/gateway/wizard';
   const actions = [...dialog.querySelectorAll('button[data-wiz]')];
   let state, unavailable=false, busy=false, requested=false, generation=0, reconnect=false;
   function render(){
     const lang=window.WB_I18N?.current();
-    const t=k=>words[k]?.[lang==='en'?2:lang==='zh-Hant'?1:0] || '—';
+    const t=k=>words[k]?.[lang==='vi'?3:lang==='en'?2:lang==='zh-Hant'?1:0] || '—';
     review.textContent=t('review');
     review.disabled=busy;
     if(!state) return;
@@ -610,7 +610,7 @@
     } catch {
       if(current!==generation) return;
       const lang=window.WB_I18N?.current();
-      const msg=words.error[lang==='en'?2:lang==='zh-Hant'?1:0];
+      const msg=words.error[lang==='vi'?3:lang==='en'?2:lang==='zh-Hant'?1:0];
       if(dialog.open) el('Error').textContent=msg;
       else toast(msg,'error');
     } finally {
